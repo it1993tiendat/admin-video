@@ -1,0 +1,13 @@
+.git
+.gitignore
+.assetsignore
+node_modules
+server
+database
+docs
+worker.js
+wrangler.jsonc
+package.json
+package-lock.json
+supabase.txt
+supabase.example.txt
