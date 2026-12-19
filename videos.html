@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh sách Video — VideoAdmin</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">▶</div>
+        <span>VideoAdmin</span>
+      </div>
+
+      <ul class="nav-menu">
+        <li><a class="nav-link" data-page="dashboard" href="index.html">📊 Dashboard</a></li>
+        <li><a class="nav-link" data-page="videos" href="videos.html">🎬 Danh sách Video</a></li>
+        <li id="nav-permissions" style="display: none;">
+          <a class="nav-link" data-page="permissions" href="permissions.html">🔐 Phân Quyền</a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a class="btn btn-outline btn-sm btn-full" href="video-admin-docs.zip" download>⬇ Tải tài liệu .MD (ZIP)</a>
+        <button class="btn btn-danger-soft btn-sm btn-full" id="btn-logout" type="button">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>Danh sách Video</h2>
+          <p>Quản lý tiêu đề, hình thu nhỏ, lượt xem và dung lượng video</p>
+        </div>
+
+        <div class="user-pill">
+          <div class="user-avatar" id="topbar-avatar">A</div>
+          <div class="user-meta">
+            <span class="user-name" id="topbar-username">...</span>
+            <span class="badge badge-neutral" id="topbar-role">...</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <input class="form-input" id="search-input" type="search" placeholder="Tìm kiếm theo tiêu đề video..." />
+              <select class="form-select" id="category-filter">
+                <option value="all">Tất cả danh mục</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="btn-add-video" type="button">+ Thêm Video</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 70px;">ID</th>
+                  <th style="width: 120px;">Thumbnail</th>
+                  <th>Title</th>
+                  <th style="width: 130px;">Views</th>
+                  <th style="width: 120px;">Storage</th>
+                  <th style="width: 170px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="videos-tbody">
+                <tr>
+                  <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 28px;">
+                    Đang tải danh sách video...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Video Modal -->
+  <div class="modal-backdrop" id="video-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Thêm Video Mới</h3>
+        <button class="modal-close" id="modal-close-btn" type="button">&times;</button>
+      </div>
+      <form id="video-form">
+        <div class="modal-body">
+          <input type="hidden" id="video-id" />
+
+          <div class="form-group">
+            <label class="form-label" for="video-title">Tiêu đề Video</label>
+            <input class="form-input" id="video-title" type="text" placeholder="Nhập tiêu đề video" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="video-thumbnail">Thumbnail URL (để trống để tự tạo ảnh đẹp)</label>
+            <input class="form-input" id="video-thumbnail" type="text" placeholder="https://..." />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="video-category">Danh mục</label>
+            <select class="form-select" id="video-category"></select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="video-views">Lượt xem (Views)</label>
+              <input class="form-input" id="video-views" type="number" min="0" value="0" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="video-storage">Dung lượng (MB)</label>
+              <input class="form-input" id="video-storage" type="number" min="0" step="0.1" value="120" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" id="modal-cancel-btn" type="button">Hủy</button>
+          <button class="btn btn-primary" id="modal-save-btn" type="submit">Lưu lại</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/videos.js"></script>
+</body>
+</html>

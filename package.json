@@ -1,0 +1,16 @@
+{
+  "name": "video-admin-portal",
+  "version": "1.0.0",
+  "description": "Vibe Coding Video Admin Website (HTML, CSS, JavaScript, SQLite, Supabase-ready)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "init-db": "node database/init-db.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

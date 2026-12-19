@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký — VideoAdmin</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-icon">▶</div>
+      <h1>VideoAdmin</h1>
+    </div>
+
+    <h2 class="auth-title">Tạo tài khoản mới</h2>
+    <p class="auth-subtitle">Tài khoản đăng ký mới sẽ mặc định có vai trò USER</p>
+
+    <div id="auth-alert" class="alert"></div>
+
+    <form id="register-form">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input class="form-input" id="username" type="text" placeholder="vd: user11" required minlength="3" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-input" id="email" type="email" placeholder="vd: user11@gmail.com" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Mật khẩu</label>
+        <input class="form-input" id="password" type="password" placeholder="Ít nhất 6 ký tự" required minlength="6" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="confirmPassword">Xác nhận mật khẩu</label>
+        <input class="form-input" id="confirmPassword" type="password" placeholder="Nhập lại mật khẩu" required minlength="6" />
+      </div>
+
+      <button class="btn btn-primary btn-full" type="submit" id="submit-btn">Đăng ký</button>
+    </form>
+
+    <div class="auth-links">
+      <a href="forgot-password.html">Quên mật khẩu?</a>
+      <span>Đã có tài khoản? <a href="login.html">Đăng nhập</a></span>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

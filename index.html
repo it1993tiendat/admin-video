@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — VideoAdmin</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">▶</div>
+        <span>VideoAdmin</span>
+      </div>
+
+      <ul class="nav-menu">
+        <li><a class="nav-link" data-page="dashboard" href="index.html">📊 Dashboard</a></li>
+        <li><a class="nav-link" data-page="videos" href="videos.html">🎬 Danh sách Video</a></li>
+        <li id="nav-permissions" style="display: none;">
+          <a class="nav-link" data-page="permissions" href="permissions.html">🔐 Phân Quyền</a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a class="btn btn-outline btn-sm btn-full" href="video-admin-docs.zip" download>⬇ Tải tài liệu .MD (ZIP)</a>
+        <button class="btn btn-danger-soft btn-sm btn-full" id="btn-logout" type="button">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>Dashboard</h2>
+          <p>Tổng quan hệ thống quản lý video</p>
+        </div>
+
+        <div class="user-pill">
+          <div class="user-avatar" id="topbar-avatar">A</div>
+          <div class="user-meta">
+            <span class="user-name" id="topbar-username">...</span>
+            <span class="badge badge-neutral" id="topbar-role">...</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="kpi-grid">
+          <div class="card">
+            <div class="kpi-label">Tổng số video</div>
+            <div class="kpi-value" id="kpi-videos">0</div>
+            <div class="kpi-sub">Đang lưu trữ trong cơ sở dữ liệu</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Tổng lượt xem</div>
+            <div class="kpi-value" id="kpi-views">0</div>
+            <div class="kpi-sub">Tổng lượt xem toàn hệ thống</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Dung lượng Storage</div>
+            <div class="kpi-value" id="kpi-storage">0 MB</div>
+            <div class="kpi-sub">Dung lượng tệp video đã sử dụng</div>
+          </div>
+        </section>
+
+        <section class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Top 10 Video Nhiều Lượt Xem Nhất</div>
+                <div class="card-desc">Biểu đồ cột xếp hạng theo tổng lượt xem</div>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="topVideosChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Thống Kê Lượt Xem</div>
+                <div class="card-desc" id="line-chart-subtitle">Lượt xem theo ngày (14 ngày gần nhất)</div>
+              </div>
+              <div class="segmented" role="group" aria-label="Chế độ xem biểu đồ">
+                <button type="button" id="btn-mode-day" class="active">Theo ngày</button>
+                <button type="button" id="btn-mode-month">Theo tháng</button>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="viewsLineChart"></canvas>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

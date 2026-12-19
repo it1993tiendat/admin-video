@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập — VideoAdmin</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-icon">▶</div>
+      <h1>VideoAdmin</h1>
+    </div>
+
+    <h2 class="auth-title">Chào mừng trở lại</h2>
+    <p class="auth-subtitle">Đăng nhập vào hệ thống quản trị video</p>
+
+    <div id="auth-alert" class="alert"></div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label class="form-label" for="identifier">Tên đăng nhập hoặc Email</label>
+        <input class="form-input" id="identifier" type="text" placeholder="admin1 hoặc admin1@gmail.com" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Mật khẩu</label>
+        <input class="form-input" id="password" type="password" placeholder="Nhập mật khẩu" required />
+      </div>
+
+      <button class="btn btn-primary btn-full" type="submit" id="submit-btn">Đăng nhập</button>
+    </form>
+
+    <div class="auth-links">
+      <a href="forgot-password.html">Quên mật khẩu?</a>
+      <span>Chưa có tài khoản? <a href="register.html">Đăng ký</a></span>
+    </div>
+
+    <div class="demo-box">
+      <div class="demo-box-title">Điền nhanh tài khoản mẫu (mật khẩu: 123456)</div>
+      <div class="demo-actions">
+        <button type="button" class="btn btn-primary-soft btn-sm" id="fill-admin">admin1 (ADMIN)</button>
+        <button type="button" class="btn btn-outline btn-sm" id="fill-user">user1 (USER)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

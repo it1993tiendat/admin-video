@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phân Quyền — VideoAdmin</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">▶</div>
+        <span>VideoAdmin</span>
+      </div>
+
+      <ul class="nav-menu">
+        <li><a class="nav-link" data-page="dashboard" href="index.html">📊 Dashboard</a></li>
+        <li><a class="nav-link" data-page="videos" href="videos.html">🎬 Danh sách Video</a></li>
+        <li id="nav-permissions" style="display: none;">
+          <a class="nav-link" data-page="permissions" href="permissions.html">🔐 Phân Quyền</a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a class="btn btn-outline btn-sm btn-full" href="video-admin-docs.zip" download>⬇ Tải tài liệu .MD (ZIP)</a>
+        <button class="btn btn-danger-soft btn-sm btn-full" id="btn-logout" type="button">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>Phân Quyền Tài Khoản</h2>
+          <p>Chỉ dành cho ADMIN — quản lý vai trò USER và ADMIN trong hệ thống</p>
+        </div>
+
+        <div class="user-pill">
+          <div class="user-avatar" id="topbar-avatar">A</div>
+          <div class="user-meta">
+            <span class="user-name" id="topbar-username">...</span>
+            <span class="badge badge-neutral" id="topbar-role">...</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="permissions-content">
+        <section class="kpi-grid">
+          <div class="card">
+            <div class="kpi-label">Tổng tài khoản</div>
+            <div class="kpi-value" id="stat-total-users">0</div>
+            <div class="kpi-sub">Bao gồm admin1 &amp; user1..user10</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Quản trị viên (ADMIN)</div>
+            <div class="kpi-value" id="stat-admin-count">0</div>
+            <div class="kpi-sub">Có quyền truy cập trang Phân Quyền</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Người dùng (USER)</div>
+            <div class="kpi-value" id="stat-user-count">0</div>
+            <div class="kpi-sub">Không thấy trang Phân Quyền</div>
+          </div>
+        </section>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Danh sách tài khoản</div>
+              <div class="card-desc">Chọn vai trò mới để cập nhật quyền ngay lập tức</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 70px;">ID</th>
+                  <th>Username</th>
+                  <th>Email</th>
+                  <th style="width: 140px;">Vai trò hiện tại</th>
+                  <th style="width: 240px;">Phân quyền</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody">
+                <tr>
+                  <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 28px;">
+                    Đang tải danh sách tài khoản...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/permissions.js"></script>
+</body>
+</html>
